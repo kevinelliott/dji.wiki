@@ -15,7 +15,7 @@
 
 # Scripts
 
-Script | Purpose
+Command | Purpose
 ------ | -------
 adb_en.sh | Enable Android Debugging over USB.
 aging_temp_monitor.sh	| Factory aging test temperature monitor.
@@ -101,3 +101,10 @@ wifi_debug.sh | Capture wifi debugging output.
 wifi_ff_tx.sh | Start wifi fixed frequency transmit.
 wifi_profiled_debug.sh | Capture profiled wifi log.
 wl_link_judge.sh | Determine if board supports WIFI/SDR hardware switch.
+
+
+# Binaries
+
+Command | Purpose
+------ | -------
+test_opencl_nr | Diagnostic test: OpenCL-based noise reduction.
