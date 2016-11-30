@@ -17,7 +17,7 @@
 
 | Script | Purpose | Details | Notes |
 | ------ | ------- | ------- | ----- |
-| adb_en.sh | | | |
+| adb_en.sh | Enable Android Debugging over USB. | | |
 | aging_test.sh | | | |
 | antenna_switch.sh | | | |
 | check_1860_state.sh | | | |
