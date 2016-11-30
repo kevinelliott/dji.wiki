@@ -230,10 +230,10 @@ GPIO 6 and 8 are set to 1.
 
 Network | Purpose
 ------- | -------
-192.168.1.0/24		A9 (Android?)
-192.168.2.0/24		WIFI Mode
-192.168.41.0/24	LMI42
-192.168.42.0/24	RNDIS
+192.168.1.0/24 | A9 (Android?)
+192.168.2.0/24 | WIFI Mode
+192.168.41.0/24 | LMI42
+192.168.42.0/24 | RNDIS
 
 ## A9 Network (192.168.1)
 
