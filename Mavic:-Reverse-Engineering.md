@@ -215,13 +215,13 @@ First, for all modes:
 
 Then, for SDR mode:
 
-GPIO 6 and 8 are set to 0.
-GPIO 7 and 9 are set to 1.
+  GPIO 6 and 8 are set to 0.
+  GPIO 7 and 9 are set to 1.
 
 Otherwise, for WIFI mode:
 
-GPIO 7 and 9 are set to 0.
-GPIO 6 and 8 are set to 1.
+  GPIO 7 and 9 are set to 0.
+  GPIO 6 and 8 are set to 1.
 
 
 # Networking
