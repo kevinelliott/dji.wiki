@@ -203,3 +203,63 @@ test_opencl_nr | Diagnostic test: OpenCL-based noise reduction.
 46. Check to see whether to do an auto OTA upgrade test or not.
 47. Check to see whether to do an auto reboot test or not.
 48. Finished.
+
+
+# Wifi Switching
+
+Switch between SDR and WIFI modes. This occurs in the script antenna_switch.sh.
+
+First, for all modes:
+
+	GPIO pins 6, 7, 8 and 9 are exported.
+
+Then, for SDR mode:
+
+GPIO 6 and 8 are set to 0.
+GPIO 7 and 9 are set to 1.
+
+Otherwise, for WIFI mode:
+
+GPIO 7 and 9 are set to 0.
+GPIO 6 and 8 are set to 1.
+
+
+# Networking
+
+## Networks
+
+Network | Purpose
+------- | -------
+192.168.1.0/24		A9 (Android?)
+192.168.2.0/24		WIFI Mode
+192.168.41.0/24	LMI42
+192.168.42.0/24	RNDIS
+
+## A9 Network (192.168.1)
+
+Address | Purpose
+------- | -------
+192.168.1.1 | 
+192.168.1.2 | 
+192.168.1.3 | USB on computer
+192.168.1.10 | USB on device
+
+## WIFI Mode Network (192.168.2)
+
+Address | Purpose
+------- | -------
+192.168.2.20-254 | Guest devices
+
+## LMI42 Network (192.168.41)
+
+Address | Purpose
+------- | -------
+192.168.41.1 | UAV over LMI42
+192.168.41.2 | GND (RC) over LMI42
+192.168.41.3 | GLASS over LMI42
+
+## RNDIS Network (192.168.42)
+
+Address | Purpose
+------- | -------
+? | ?
