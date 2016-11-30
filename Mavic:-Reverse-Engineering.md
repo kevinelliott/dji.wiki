@@ -108,3 +108,98 @@ wl_link_judge.sh | Determine if board supports WIFI/SDR hardware switch.
 Command | Purpose
 ------ | -------
 test_opencl_nr | Diagnostic test: OpenCL-based noise reduction.
+
+
+# System Startup
+
+1. Check partitions.
+2. Set CPU affinity for eMMC.
+3. Set CPU affinity for DMA.
+4. Evaluate whether to be in SDR or WIFI mode.
+5. Set mode for SDR or WIFI based on previous result.
+6. Examine assert log for size and prune if larger than 32KB.
+7. Set number of SDRs to 1.
+8. Set debugging off.
+9. If engineering version:
+    1. Set debugging on.
+10. If not engineering version:
+    1. Look for system board in a whitelist and enable debugging if exists.
+11. If debugging is enabled:
+    1. Turn on ADB (Android Debugger) over USB.
+12. If debugging is not enabled:
+    1. Set USB to RNDIS, Mass Storage, Bulk, and ACM.
+13. Enable SDR logging.
+14. Set the IP address of the USB network interface (usb0).
+15. Set the IP address of the RNDIS network interface (rndis0).
+16. Create some directories if they don’t exist yet.
+17. Clear previous DHCP daemon leases.
+18. Start DHCP daemon (udhcpd).
+19. Start FTP server on all interfaces.
+20. Create some directories if they don’t exist yet.
+21. Clean up dump files.
+    1. Move previous dumps to an incremented filename.
+    2. Create new dump directory.
+    3. Move the newest dump into place if it exists.
+22. Start the SDR network to the UAV.
+23. Start DJI services.
+    1. Enable monitor service.
+    2. Enable HDVT service.
+    3. Enable encoding service.
+    4. Enable system service.
+24. If there is an SSD:
+    1. Loop for 25 times attempting to mount the SSD.
+25. Enable vision service.
+26. Start the debugger daemon.
+27. Create some directories if they don’t exist yet.
+28. If the field trail is enabled:
+    1. Enable libc malloc debug.
+    2. Store logical to flash (for tracing issues).
+29. Set AMT state if it exists.
+30. Dump system/upgrade log to a special file:
+    1. Remove upgrade log tarball (temporary file).
+    2. Increment log filenames.
+    3. Dump logcat to lowest log filename.
+31. If AMT state is FACTORY OUT:
+    1. Remove old log.
+    2. Test the FPGA up to 2 times.
+    3. Set AMT state to FACTORY if it passes.
+32. When AMT state is FACTORY, AGING TEST, or FACTORY OUT:
+    1. Kill encoding service.
+33. When AMT state is FACTORY:
+    1. Enable writing to bootarea1 (for encoding).
+34. If filesystem test is enabled:
+    1. Test the filesystem’s write capability.
+35. If wireless mode is SDR:
+    1. Enable IP forwarding for IPV4.
+    2. Forward packets between GLASS (bird?) and RC (remote control).
+    3. Drop all other packets.
+36. If SDR testing is enabled:
+    1. Test the SDR.
+37. If SDR testing is not enabled:
+    1. If wireless mode is WIFI:
+        1. Ensure that SSID is Mavic* not Maverick*.
+        2. Set the PSK if it is configured, otherwise use the default (32ee9aa4).
+        3. Set the MAC address if it is configured.
+        4. Start the network service.
+    2. If the wireless mode is not WIFI:
+        1. Load the wifi modules. (Huh?)
+38. Update the recovery image (recovery.img).
+39. If AMT state is FACTORY, AGING TEST, or FACTORY OUT:
+    1. Reset the wipe and crash counters.
+    2. If AMT stat is AGING TEST:
+        1. Start the aging test.
+    3. Exit from system startup.
+40. Log out fatal errors (up to 32MB) to a rotated file.
+41. Check to see if services are running and hard exit for any failure:
+    1. System service (dji_sys)
+    2. HDVT service (dji_hdvt_uav)
+    3. Vision service (dji_vision)
+    4. Monitor service (dji_monitor)
+    5. Encoding service (dji_encoding)
+42. Clear the wipe and crash counters.
+43. Check the Leadcore LC1860 state.
+44. Check for panics and tombstones.
+45. Start wifi debug logs if the proper USB is inserted.
+46. Check to see whether to do an auto OTA upgrade test or not.
+47. Check to see whether to do an auto reboot test or not.
+48. Finished.
